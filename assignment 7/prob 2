@@ -1,0 +1,93 @@
+import java.util.Scanner;
+
+class Employee {
+    private String employeeName;
+    private String employeeID;
+    private double salary;
+
+    public Employee() {
+        this.employeeName = "";
+        this.employeeID = "";
+        this.salary = 0.0;
+    }
+
+    public Employee(String employeeName, String employeeID, double salary) {
+        this.employeeName = employeeName;
+        this.employeeID = employeeID;
+        this.salary = salary;
+    }
+
+    public void increaseSalary(double percentage) {
+        if (percentage > 0) {
+            salary += salary * (percentage / 100.0);
+        }
+    }
+
+    public boolean isHighSalary() {
+        return salary > 10000;
+    }
+
+    public String getEmployeeName() {
+        return employeeName;
+    }
+
+    public String getEmployeeID() {
+        return employeeID;
+    }
+
+    public double getSalary() {
+        return salary;
+    }
+}
+
+public class EmployeeTest {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+
+        System.out.print("Enter the number of employees: ");
+        int n = scanner.nextInt();
+        scanner.nextLine(); 
+
+        Employee[] employees = new Employee[n];
+
+        for (int i = 0; i < n; i++) {
+            System.out.println("Enter details for employee " + (i + 1) + ":");
+            System.out.print("Employee Name: ");
+            String name = scanner.nextLine();
+
+            System.out.print("Employee ID: ");
+            String id = scanner.nextLine();
+
+            System.out.print("Salary: ");
+            double salary = scanner.nextDouble();
+            scanner.nextLine(); 
+
+            employees[i] = new Employee(name, id, salary);
+        }
+
+        if (n > 0) {
+            System.out.print("Enter index of employee to increase salary (0 to " + (n - 1) + "): ");
+            int index = scanner.nextInt();
+
+            System.out.print("Enter percentage increase: ");
+            double percentage = scanner.nextDouble();
+
+            if (index >= 0 && index < n) {
+                employees[index].increaseSalary(percentage);
+            } else {
+                System.out.println("Invalid index.");
+            }
+        }
+
+        System.out.println(" Employees Information ");
+        for (int i = 0; i < n; i++) {
+            System.out.println("Employee " + (i + 1) + ":");
+            System.out.println("  Name: " + employees[i].getEmployeeName());
+            System.out.println("  ID: " + employees[i].getEmployeeID());
+            System.out.println("  Salary: " + employees[i].getSalary());
+            System.out.println("  High Salary (> 10000): " + employees[i].isHighSalary());
+        }
+
+        scanner.close();
+    }
+}
