@@ -1,0 +1,93 @@
+import java.util.Scanner;
+
+class Movie {
+    private String movieTitle;
+    private String director;
+    private double rating;
+
+    public Movie() {
+        this.movieTitle = "";
+        this.director = "";
+        this.rating = 0.0;
+    }
+
+    public Movie(String movieTitle, String director, double rating) {
+        this.movieTitle = movieTitle;
+        this.director = director;
+        this.rating = rating;
+    }
+
+    public void updateRating(double newRating) {
+        if (newRating >= 0 && newRating <= 10) {
+            this.rating = newRating;
+        }
+    }
+
+    public boolean isRecommended() {
+        return rating >= 7.5;
+    }
+
+    public String getMovieTitle() {
+        return movieTitle;
+    }
+
+    public String getDirector() {
+        return director;
+    }
+
+    public double getRating() {
+        return rating;
+    }
+}
+
+public class MovieTest {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+
+        System.out.print("Enter the number of movies: ");
+        int n = scanner.nextInt();
+        scanner.nextLine(); 
+
+        Movie[] movies = new Movie[n];
+
+        for (int i = 0; i < n; i++) {
+            System.out.println("\nEnter details for movie " + (i + 1) + ":");
+            System.out.print("Movie Title: ");
+            String title = scanner.nextLine();
+
+            System.out.print("Director: ");
+            String director = scanner.nextLine();
+
+            System.out.print("Rating (0 to 10): ");
+            double rating = scanner.nextDouble();
+            scanner.nextLine(); 
+
+            movies[i] = new Movie(title, director, rating);
+        }
+
+        if (n > 0) {
+            System.out.print("Enter index of movie to update rating (0 to " + (n - 1) + "): ");
+            int index = scanner.nextInt();
+
+            System.out.print("Enter new rating (0 to 10): ");
+            double newRating = scanner.nextDouble();
+
+            if (index >= 0 && index < n) {
+                movies[index].updateRating(newRating);
+            } else {
+                System.out.println("Invalid index.");
+            }
+        }
+
+        System.out.println(" Movies Information ");
+        for (int i = 0; i < n; i++) {
+            System.out.println("Movie " + (i + 1) + ":");
+            System.out.println("  Title: " + movies[i].getMovieTitle());
+            System.out.println("  Director: " + movies[i].getDirector());
+            System.out.println("  Rating: " + movies[i].getRating());
+            System.out.println("  Recommended (>= 7.5): " + movies[i].isRecommended());
+        }
+
+        scanner.close();
+    }
+}
