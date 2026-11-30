@@ -1,0 +1,10 @@
+public static String extractDomain(String email) {
+    String trimmed = email.trim();
+    int atIndex = trimmed.indexOf('@');
+
+    if (atIndex == -1) {
+        return "Invalid Email";
+    }
+
+    return trimmed.substring(atIndex + 1).toLowerCase();
+}
