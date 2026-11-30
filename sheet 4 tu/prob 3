@@ -1,0 +1,4 @@
+public static double cylinderVolume(double dValue, double hValue) {
+    double radius = dValue / 2.0;
+    return Math.PI * Math.pow(radius, 2) * hValue;
+}
