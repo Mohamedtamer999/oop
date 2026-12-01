@@ -1,0 +1,53 @@
+public class employee {
+     protected String name; 
+  protected double salary;
+  public employee (String name, double salary){
+    this.name = name;
+    this.salary = salary;
+}
+  protected void displayInfo(){
+      System.out.println("Name: " + name + "Salary: " + salary);    
+  }
+  
+}
+
+
+
+public class manager extends employee {
+private  String department;
+    public manager(String name, double salary,String department) {
+        super(name, salary);
+        this.department = department;
+    }
+@Override
+    protected void displayInfo(){
+        System.out.println("Name: " + name + "Salary: " + salary);
+    }
+    public String getDepartment(){
+    return department;  
+    }
+    
+}
+
+
+
+public class JavaApplication86 {
+
+    /**
+     * @param args the command line arguments
+     */
+    public static void main(String[] args) {
+        employee emp = new manager("mohamed",2000.0,"engineering");
+                
+                
+                emp.displayInfo();
+                
+                if(emp instanceOf manager){
+      System.out.println("employee to manager");
+      manager m1 = (manager)emp;
+      System.out.println( m1.getDepartment()+ "Department");
+    }
+                
+    }
+    
+}
