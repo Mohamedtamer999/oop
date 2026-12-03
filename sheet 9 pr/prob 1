@@ -1,0 +1,86 @@
+public class Vehicle {
+    
+    protected String brand;
+
+    public Vehicle(String brand) {
+        this.brand = brand;
+    }
+
+    public String getSpecs() {
+        return "Brand: " + brand;
+    }
+}
+
+
+public class Car extends Vehicle  {
+    
+    private int numDoors;
+
+    public Car(String brand, int numDoors) {
+        super(brand);
+        this.numDoors = numDoors;
+    }
+
+    public int getNumDoors() {
+        return numDoors;
+    }
+
+    @Override
+    public String getSpecs() {
+        return super.getSpecs() + ", Doors: " + numDoors;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o)
+            return true;
+
+        if (o instanceof Car){
+
+            Car c = (Car) o;
+
+        return brand.equals(c.brand) &&
+               numDoors == c.numDoors;
+        }
+    return false;
+
+}
+}
+
+
+public class Bicycle extends Vehicle{
+    
+    private boolean hasBasket;
+
+    public Bicycle(String brand, boolean hasBasket) {
+        super(brand);
+        this.hasBasket = hasBasket;
+    }
+
+    public boolean hasBasket() {
+        return hasBasket;
+    }
+
+    @Override
+    public String getSpecs() {
+        return super.getSpecs() + ", Has Basket: " + hasBasket;
+    }
+}
+
+
+public class JavaApplication102 {
+
+   public static void main(String[] args) {
+
+    Vehicle c1 = new Car("BMW",4);
+    Vehicle c2 = new Car("BMW",4);
+
+    System.out.println(c1 == c2);
+    System.out.println(c1.equals(c2));
+
+    Vehicle b1 = new Bicycle("M",false);
+
+    System.out.println(c1.equals(c2));
+    System.out.println(c1.equals(b1));
+   }
+}
